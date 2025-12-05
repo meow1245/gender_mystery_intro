@@ -1,0 +1,249 @@
+:root {
+    --primary: #FF9A9E;       /* 櫻花粉 */
+    --primary-dark: #FF6F91;
+    --secondary: #A18CD1;     /* 薰衣草紫 */
+    --bg-color: #FDFBF7;      /* 米白背景 */
+    --white: #FFFFFF;
+    --text-color: #5D5555;
+    --accent: #FBC2EB;
+}
+
+* {
+    margin: 0; padding: 0; box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 18px; /* 🖥️ 電腦版基礎字體放大 (原為16px) */
+}
+
+body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.8; /* 增加行距，讓閱讀更舒適 */
+    overflow-x: hidden;
+}
+
+/* 讓錨點定位時不會被導航列擋住 */
+section {
+    scroll-margin-top: 100px; /* 增加緩衝高度 */
+}
+
+/* 導航列 */
+.navbar {
+    position: fixed; top: 0; width: 100%;
+    background: rgba(255, 255, 255, 0.95); /* 稍微不透明一點，提升文字清晰度 */
+    backdrop-filter: blur(10px);
+    padding: 15px 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 1000;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+}
+
+.logo {
+    font-weight: bold; font-size: 1.5rem; /* 放大 LOGO */
+    color: var(--primary-dark);
+}
+
+.nav-links {
+    display: flex; gap: 25px; list-style: none;
+}
+
+.nav-links a {
+    text-decoration: none; color: var(--text-color); font-weight: bold;
+    font-size: 1.1rem; /* 放大導航文字 */
+    transition: 0.3s;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+.nav-btn {
+    background: var(--primary); color: white;
+    padding: 10px 20px; border-radius: 25px;
+    text-decoration: none; font-weight: bold;
+    font-size: 1.1rem; /* 放大按鈕文字 */
+    transition: 0.3s;
+}
+.nav-btn:hover { background: var(--primary-dark); transform: scale(1.05); }
+
+/* 主視覺 Hero */
+.hero {
+    height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 20px;
+}
+
+.bg-pattern {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(#FBC2EB 2px, transparent 2px);
+    background-size: 30px 30px; opacity: 0.4; z-index: -1;
+}
+
+.hero h1 { 
+    font-size: 4rem; /* 特大標題 */
+    color: var(--primary-dark); 
+    margin-bottom: 15px; 
+    text-shadow: 2px 2px 0px #fff;
+}
+.hero .subtitle { font-size: 1.8rem; color: var(--secondary); margin-bottom: 25px; font-weight: bold; }
+.hero .desc { font-size: 1.3rem; max-width: 700px; margin: 0 auto 40px; color: #666; }
+
+.hero-btns { display: flex; gap: 20px; justify-content: center; }
+.btn-fill {
+    background: var(--primary); color: white; padding: 15px 35px;
+    border-radius: 30px; text-decoration: none; font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4); transition: 0.3s;
+}
+.btn-outline {
+    border: 3px solid var(--primary); color: var(--primary); padding: 12px 35px; /* 加粗邊框 */
+    border-radius: 30px; text-decoration: none; font-weight: bold;
+    font-size: 1.2rem; transition: 0.3s;
+}
+.btn-fill:hover { transform: translateY(-3px); }
+.btn-outline:hover { background: var(--primary); color: white; }
+
+/* 通用區塊 */
+.section { padding: 100px 20px; } /* 增加間距 */
+.alt-bg { background-color: white; }
+.container { max-width: 1100px; margin: 0 auto; } /* 加寬容器 */
+
+.section-title {
+    text-align: center; font-size: 2.5rem; color: var(--secondary);
+    margin-bottom: 60px; position: relative;
+    font-weight: 800;
+}
+.section-title::after {
+    content: ''; display: block; width: 80px; height: 5px;
+    background: var(--primary); margin: 15px auto 0; border-radius: 3px;
+}
+
+/* 格狀佈局 */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+
+/* 卡片樣式 */
+.card {
+    background: var(--white); padding: 40px; border-radius: 25px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08); text-align: center;
+    border: 3px solid var(--bg-color); transition: 0.3s;
+}
+.card:hover { transform: translateY(-10px); border-color: var(--primary); }
+.card .icon { font-size: 3.5rem; margin-bottom: 20px; }
+.card h3 { color: var(--primary-dark); margin-bottom: 15px; font-size: 1.5rem; }
+.card p { font-size: 1.15rem; color: #666; }
+
+/* 內容框 */
+.content-box {
+    background: white; padding: 50px; border-radius: 25px;
+    box-shadow: 0 5px 30px rgba(0,0,0,0.05); border-left: 8px solid var(--secondary);
+    font-size: 1.25rem; /* 重點文字放大 */
+    line-height: 2;
+    color: #444;
+}
+
+/* 影片區 */
+.video-wrapper {
+    position: relative; padding-bottom: 56.25%; /* 16:9 */
+    height: 0; overflow: hidden; border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15); margin: 40px 0;
+    background: #000;
+}
+.video-wrapper iframe {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+
+.intro-text { text-align: center; max-width: 800px; margin: 0 auto; font-size: 1.3rem; }
+.cta-area { text-align: center; margin-top: 40px; }
+.big-start-btn {
+    display: inline-block; background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: white; padding: 18px 50px; border-radius: 50px;
+    font-size: 1.4rem; font-weight: bold; text-decoration: none;
+    box-shadow: 0 10px 25px rgba(161, 140, 209, 0.5); transition: 0.3s;
+}
+.big-start-btn:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+/* 技術標籤 */
+.tech-grid { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 20px; }
+.tech-tag {
+    background: white; 
+    border: 3px solid var(--primary); 
+    color: var(--primary-dark);
+    padding: 15px 30px; 
+    border-radius: 30px; 
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-grow: 1; 
+    text-align: center;
+    min-width: 180px; 
+    transition: 0.2s;
+}
+.tech-tag:hover { background: var(--primary); color: white; }
+
+/* 頁尾心得區 */
+.footer-section { background: var(--secondary); color: white; text-align: center; }
+.white-text { color: white !important; }
+
+/* 心得卡片 */
+.reflection-card {
+    background: rgba(255,255,255,0.95); 
+    padding: 50px; 
+    border-radius: 25px;
+    margin-bottom: 40px; 
+    text-align: left;
+    border: 3px solid var(--primary);
+    color: #333; 
+    font-size: 1.2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.reflection-card h3 {
+    color: var(--secondary);
+    margin-bottom: 20px;
+    font-size: 1.6rem;
+    border-bottom: 2px dashed #ddd;
+    padding-bottom: 10px;
+}
+
+/* 致謝區 */
+.thanks-section h3 {
+    color: #FFFFFF; /* 亮粉色標題 -> 改為白色，確保清晰度 */
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+}
+
+.thanks-text {
+    font-weight: bold;
+    color: #FBC2EB; /* 亮粉色文字 -> 改為 #FBC2EB (accent color)，確保清晰度 */
+    font-size: 1.3rem;
+}
+
+.copyright { font-size: 0.9rem; opacity: 0.7; margin-top: 40px;}
+
+/* 動畫類別 */
+.fade-in { opacity: 0; transform: translateY(20px); transition: 0.8s ease-out; }
+.fade-in-left { opacity: 0; transform: translateX(-30px); transition: 0.8s ease-out; }
+.fade-in-right { opacity: 0; transform: translateX(30px); transition: 0.8s ease-out; }
+.fade-in-up { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+
+.visible { opacity: 1; transform: none; }
+
+/* 📱 手機版適配 (維持原樣，但因基礎字體變大，這裡將其重置回 16px 以免手機上太大) */
+@media (max-width: 768px) {
+    html { font-size: 16px; } /* 手機版回歸 16px 基準 */
+    
+    .nav-links { display: none; } 
+    .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 20px; }
+    .hero h1 { font-size: 2.2rem; }
+    .hero .subtitle { font-size: 1.2rem; }
+    .section { padding: 60px 20px; }
+    .reflection-card { padding: 25px; }
+    .tech-tag { flex-basis: 100%; } 
+    
+    /* 手機版標題稍微縮小 */
+    .section-title { font-size: 1.8rem; margin-bottom: 30px; }
+    .content-box { padding: 25px; font-size: 1.1rem; }
+}
